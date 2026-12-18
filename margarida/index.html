@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07182e">
+    <title>Margarida</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #07182e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .flor {
+            position: relative;
+            width: 220px;
+            height: 320px;
+            transform-origin: 50% 100%;
+            animation: balancar 2s ease-in-out infinite;
+        }
+
+        @keyframes balancar {
+            0%, 100% {
+                transform: rotate(-4deg);
+            }
+
+            50% {
+                transform: rotate(4deg);
+            }
+        }
+
+        .caule {
+            position: absolute;
+            width: 9px;
+            height: 170px;
+            background: #398344;
+            border-radius: 10px;
+            left: 105px;
+            top: 130px;
+        }
+
+        .folha {
+            position: absolute;
+            width: 65px;
+            height: 28px;
+            background: #398344;
+            border-radius: 100% 0 100% 0;
+        }
+
+        .folha.esquerda {
+            top: 225px;
+            left: 45px;
+            transform: rotate(20deg);
+        }
+
+        .folha.direita {
+            top: 260px;
+            left: 110px;
+            transform: rotate(160deg);
+        }
+
+        .petalas {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .petala {
+            position: absolute;
+            width: 45px;
+            height: 95px;
+            background: white;
+            border-radius: 50%;
+            left: 87px;
+            top: 10px;
+            transform-origin: 50% 100%;
+        }
+
+        .petala:nth-child(1) { transform: rotate(0deg); }
+        .petala:nth-child(2) { transform: rotate(45deg); }
+        .petala:nth-child(3) { transform: rotate(90deg); }
+        .petala:nth-child(4) { transform: rotate(135deg); }
+        .petala:nth-child(5) { transform: rotate(180deg); }
+        .petala:nth-child(6) { transform: rotate(225deg); }
+        .petala:nth-child(7) { transform: rotate(270deg); }
+        .petala:nth-child(8) { transform: rotate(315deg); }
+
+        .miolo {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            background: #f5c32e;
+            border-radius: 50%;
+            left: 77px;
+            top: 75px;
+            z-index: 2;
+        }
+
+        .nome {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            font-size: 30px;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .letra {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .letra.apareceu {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            border: 1px solid #f5c32e;
+            border-radius: 30px;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="flor">
+
+        <div class="caule"></div>
+        <div class="folha esquerda"></div>
+        <div class="folha direita"></div>
+
+        <div class="petalas">
+            <div class="petala"></div>
+            <div class="petala"></div>
+            <div class="petala"></div>
+            <div class="petala"></div>
+            <div class="petala"></div>
+            <div class="petala"></div>
+            <div class="petala"></div>
+            <div class="petala"></div>
+        </div>
+
+        <div class="miolo"></div>
+
+    </div>
+
+    <div class="nome" id="nome"></div>
+
+    <button id="botao">♫ Best Part</button>
+
+    <audio id="musica" loop>
+        <source src="best-part.m4a" type="audio/mp4">
+    </audio>
+
+    <script>
+        const nome = "MELISSA";
+        const elementoNome = document.getElementById("nome");
+
+        for (const letra of nome) {
+            const span = document.createElement("span");
+            span.textContent = letra;
+            span.classList.add("letra");
+            elementoNome.appendChild(span);
+        }
+
+        const letras = document.querySelectorAll(".letra");
+        const musica = document.getElementById("musica");
+        const botao = document.getElementById("botao");
+
+        let indice = 0;
+
+        botao.addEventListener("click", async () => {
+            try {
+                await musica.play();
+
+                botao.textContent = "♫ Tocando...";
+                botao.disabled = true;
+
+                const intervalo = setInterval(() => {
+                    if (indice < letras.length) {
+                        letras[indice].classList.add("apareceu");
+                        indice++;
+                    } else {
+                        clearInterval(intervalo);
+                    }
+                }, 2000);
+
+            } catch (erro) {
+                botao.textContent = "♫ Tentar novamente";
+                console.error(erro);
+            }
+        });
+    </script>
+
+</body>
+</html>
